@@ -1,38 +1,36 @@
-# main.py
-from init import initialize_system
+import cv2
+from config.config import CONFIG
+from core.camera import Camera
+from core.facedetect import FaceDetector
+from core.facerecog import FaceRecognizer
+from core.localdb import LocalDB
 
 def main():
-    camera, detector, recognizer, aruco, db = initialize_system()
+    cam = Camera(CONFIG["camera"]["source"])
+    detector = FaceDetector()
+    recog = FaceRecognizer(CONFIG)
+    db = LocalDB()
 
-    try:
-        while True:
-            frame = camera.get_frame()
-            if frame is None:
-                continue
+    for frame in cam.frames():
+        boxes, annotated = detector.detect(frame)
+        # only process if faces detected
+        if not boxes:
+            cv2.imshow("Overwatch - Attendance", annotated)
+        else:
+            print(f"Detected {len(boxes)} face(s)")
+            for box in boxes:
+                name = recog.recognize(frame, box)
+                if name:
+                    db.mark_present(name)
+                    x, y, w, h = box
+                    cv2.putText(annotated, name, (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
 
-            # Face detection
-            faces = detector.detect(frame)
-            recognized = False
+        cv2.imshow("Overwatch - Attendance", annotated)
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
 
-            for (x, y, w, h) in faces:
-                face_crop = frame[y:y+h, x:x+w]
-                result = recognizer.identify(face_crop)
-                if result:
-                    name, conf = result
-                    db.mark_attendance(name, "face")
-                    recognized = True
-                    print(f"[OK] {name} recognized with {conf:.2f}")
-                    break
-
-            if not recognized:
-                marker_id = aruco.detect(frame)
-                if marker_id:
-                    db.mark_attendance(marker_id, "aruco")
-                    print(f"[OK] Fallback: ID {marker_id}")
-                    
-    except KeyboardInterrupt:
-        camera.release()
-        print("\n[System] Shutdown complete.")
+    cam.release()
+    cv2.destroyAllWindows()
 
 if __name__ == "__main__":
     main()

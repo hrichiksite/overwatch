@@ -4,7 +4,7 @@ from core.camera import Camera
 from core.localdb import LocalDB
 from core.facerecog import CompreFaceRecognizer
 from core.facedetect import FaceDetector
-from core.aruco import ArucoDetector
+from core.marker_detect import ArucoDetector
 
 def initialize_system():
     print("[Init] Starting system initialization...")
