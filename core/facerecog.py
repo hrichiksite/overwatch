@@ -4,6 +4,9 @@ import cv2
 import os
 import random
 import time
+import logging
+
+logger = logging.getLogger(__name__)
 
 class FaceRecognizer:
     def __init__(self, config):
@@ -22,6 +25,7 @@ class FaceRecognizer:
         """
         Detects likely identity for a cropped face using CompreFace,
         verifies it, and marks attendance once per session.
+        This version crops the face from a full frame using the provided box.
         """
         x, y, w, h = box
         if w < 50 or h < 50:
@@ -35,21 +39,30 @@ class FaceRecognizer:
         h = min(h, h_frame - y)
         face = frame[y:y+h, x:x+w]
 
+        return self.recognize_cropped(face)
+
+    def recognize_cropped(self, face):
+        """Recognize a face from a cropped face image (numpy array).
+        Performs recognition + verification and returns the subject name if verified, else None.
+        """
+        h, w, _ = face.shape
+        if w < 50 or h < 50:
+            return None
+
         # Encode cropped face to base64
-        _, buffer = cv2.imencode(".jpg", face)
-        img_b64 = base64.b64encode(buffer).decode("utf-8")
+        _, buffer = cv2.imencode('.jpg', face)
+        img_b64 = base64.b64encode(buffer).decode('utf-8')
         data = {"file": img_b64}
 
         try:
-            # Recognize via CompreFace
             headers = {
-            "x-api-key": self.recog_api_key,
-            "Content-Type": "application/json",
-        }
+                "x-api-key": self.recog_api_key,
+                "Content-Type": "application/json",
+            }
             r = requests.post(self.recognize_url, json=data, headers=headers, timeout=10)
             r.raise_for_status()
             result = r.json()
-            print(f"[FaceRecognizer] Recognition result: {result}")
+            logger.debug("[FaceRecognizer] Recognition result: %s", result)
             if "result" not in result or not result["result"]:
                 return None
 
@@ -66,22 +79,20 @@ class FaceRecognizer:
                 return None
 
             # If already marked present, skip further verification
-            if subject_name in self.present_students:
-                return subject_name
+            # Note: marking is handled by LocalDB in main loop
 
             # Verify against known reference image
             verified = self.verify_identity(face, subject_name)
             if verified:
-                self.present_students[subject_name] = time.time()
-                print(f"[✔] Marked present: {subject_name}")
+                logger.info("[✔] Recognized and verified: %s (%.2f)", subject_name, similarity)
                 return subject_name
 
         except requests.exceptions.RequestException as e:
-            print(f"[FaceRecognizer] HTTP error: {e}")
+            logger.error("[FaceRecognizer] HTTP error: %s", e, exc_info=True)
         except Exception as e:
-            print(f"[FaceRecognizer] error: {e}")
+            logger.exception("[FaceRecognizer] error: %s", e)
 
-        return None
+
 
     def verify_identity(self, face_image, subject_name):
         """
@@ -90,7 +101,7 @@ class FaceRecognizer:
         """
         subject_path = os.path.join(self.known_faces_dir, subject_name)
         if not os.path.isdir(subject_path):
-            print(f"[Verify] No reference images for {subject_name}")
+            logger.warning("[Verify] No reference images for %s", subject_name)
             return False
 
         ref_imgs = [
@@ -99,7 +110,7 @@ class FaceRecognizer:
             if f.lower().endswith((".jpg", ".jpeg", ".png"))
         ]
         if not ref_imgs:
-            print(f"[Verify] No images found for {subject_name}")
+            logger.warning("[Verify] No images found for %s", subject_name)
             return False
 
         ref_img_path = random.choice(ref_imgs)
@@ -114,7 +125,7 @@ class FaceRecognizer:
         face_b64 = base64.b64encode(buffer_face).decode("utf-8")
 
         data = {"source_image": ref_b64, "target_image": face_b64}
-        print(f"[Verify] Verifying {subject_name} using {ref_img_path}")
+        logger.info("[Verify] Verifying %s using %s", subject_name, ref_img_path)
         try:
             headers = {
                 "x-api-key": self.verify_api_key,
@@ -123,15 +134,15 @@ class FaceRecognizer:
             r = requests.post(self.verify_url, json=data, headers=headers, timeout=10)
             r.raise_for_status()
             result = r.json()
-            print(f"[Verify] Verification result: {result}")
+            logger.debug("[Verify] Verification result: %s", result)
             confidence = result["result"][0]["face_matches"][0]["similarity"]
             if confidence >= self.verify_threshold:
                 return True
             else:
-                print(f"[Verify] {subject_name} failed verification ({confidence:.2f})")
+                logger.info("[Verify] %s failed verification (%.2f)", subject_name, confidence)
         except requests.exceptions.RequestException as e:
-            print(f"[Verify] HTTP error: {e}")
+            logger.error("[Verify] HTTP error: %s", e, exc_info=True)
         except Exception as e:
-            print(f"[Verify] error: {e}")
+            logger.exception("[Verify] error: %s", e)
 
         return False
