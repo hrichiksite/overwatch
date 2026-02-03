@@ -11,13 +11,11 @@ class FaceRecognizer:
         self.base_url = comp_cfg["base_url"].rstrip("/")
         self.recognize_url = f"{self.base_url}/api/v1/recognition/recognize"
         self.verify_url = f"{self.base_url}/api/v1/verification/verify"
-        self.api_key = comp_cfg["api_key"]
+        self.recog_api_key = comp_cfg["recog_api_key"]
+        self.verify_api_key = comp_cfg.get("verify_api_key")
         self.known_faces_dir = comp_cfg.get("known_faces_dir", "./known_faces")
         self.verify_threshold = comp_cfg.get("verify_threshold", 0.85)
-        self.headers = {
-            "x-api-key": self.api_key,
-            "Content-Type": "application/json",
-        }
+    
         self.present_students = {}  # cache: name -> timestamp
 
     def recognize(self, frame, box):
@@ -44,10 +42,14 @@ class FaceRecognizer:
 
         try:
             # Recognize via CompreFace
-            r = requests.post(self.recognize_url, json=data, headers=self.headers, timeout=10)
+            headers = {
+            "x-api-key": self.recog_api_key,
+            "Content-Type": "application/json",
+        }
+            r = requests.post(self.recognize_url, json=data, headers=headers, timeout=10)
             r.raise_for_status()
             result = r.json()
-
+            print(f"[FaceRecognizer] Recognition result: {result}")
             if "result" not in result or not result["result"]:
                 return None
 
@@ -112,12 +114,17 @@ class FaceRecognizer:
         face_b64 = base64.b64encode(buffer_face).decode("utf-8")
 
         data = {"source_image": ref_b64, "target_image": face_b64}
-
+        print(f"[Verify] Verifying {subject_name} using {ref_img_path}")
         try:
-            r = requests.post(self.verify_url, json=data, headers=self.headers, timeout=10)
+            headers = {
+                "x-api-key": self.verify_api_key,
+                "Content-Type": "application/json",
+            }
+            r = requests.post(self.verify_url, json=data, headers=headers, timeout=10)
             r.raise_for_status()
             result = r.json()
-            confidence = result.get("result", {}).get("similarity", 0)
+            print(f"[Verify] Verification result: {result}")
+            confidence = result["result"][0]["face_matches"][0]["similarity"]
             if confidence >= self.verify_threshold:
                 return True
             else:

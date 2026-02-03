@@ -4,6 +4,7 @@ from core.camera import Camera
 from core.facedetect import FaceDetector
 from core.facerecog import FaceRecognizer
 from core.localdb import LocalDB
+import time
 
 def main():
     cam = Camera(CONFIG["camera"]["source"])
@@ -14,6 +15,7 @@ def main():
     for frame in cam.frames():
         boxes, annotated = detector.detect(frame)
         # only process if faces detected
+        cv2.imshow("Overwatch - Attendance", annotated)
         if not boxes:
             cv2.imshow("Overwatch - Attendance", annotated)
         else:
@@ -24,6 +26,7 @@ def main():
                     db.mark_present(name)
                     x, y, w, h = box
                     cv2.putText(annotated, name, (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+                    cv2.imshow("Overwatch - Attendance", annotated)
 
         cv2.imshow("Overwatch - Attendance", annotated)
         if cv2.waitKey(1) & 0xFF == ord('q'):

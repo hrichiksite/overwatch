@@ -5,8 +5,8 @@ import time
 class LocalDB:
     # Current date as DDMMYYYY
     current_date = time.strftime("%d%m%Y")
-
-    def __init__(self, filename="attendance_${current_date}.json"):
+    # attendance db with date-wise records json"attendance_${current_date}.json"
+    def __init__(self, filename=f"data/attendance_{current_date}.json"):
         self.filename = filename
         if not os.path.exists(filename):
             with open(filename, "w") as f:
@@ -19,3 +19,4 @@ class LocalDB:
         with open(self.filename, "w") as f:
             json.dump(data, f, indent=4)
         print(f"[DB] Marked {name} as present.")
+
