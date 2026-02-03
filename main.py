@@ -55,24 +55,30 @@ console_handler.setFormatter(formatter)
 console_handler.addFilter(RateLimitFilter(interval_seconds=10))
 logger.addHandler(console_handler)
 
-def draw_attendance_bar(frame, attendance_history, width=260, bg_color=(30,30,30), alpha=0.7):
-    """Draw a left-side rolling list of recent attendance names (latest at top)."""
-    overlay = frame.copy()
+def draw_attendance_bar(frame, attendance_history, width=260, bg_color=(30,30,30)):
+    """Return new image with a solid left-side panel (outside frame) showing latest attendance names at top."""
     h, w, _ = frame.shape
-    # background box
-    cv2.rectangle(overlay, (0, 0), (width, h), bg_color, -1)
-    cv2.addWeighted(overlay, alpha, frame, 1 - alpha, 0, frame)
+    # New image wider by `width` on left
+    import numpy as np
+    new_w = w + width
+    canvas = np.zeros((h, new_w, 3), dtype=frame.dtype)
 
-    # header
-    cv2.putText(frame, "Recent Attendance", (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+    # Fill left panel with solid color
+    canvas[:, :width] = bg_color
+
+    # Copy original frame into right side
+    canvas[:, width:width + w] = frame
+
+    # Header in left panel
+    cv2.putText(canvas, "Recent Attendance", (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
 
     y = 56
     for entry in attendance_history:
         name = entry[0] if isinstance(entry, (list, tuple)) else str(entry)
-        cv2.putText(frame, name, (12, y), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 1)
+        cv2.putText(canvas, name, (12, y), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 1)
         y += 28
 
-    return frame
+    return canvas
 
 
 def main():

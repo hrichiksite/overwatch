@@ -1,0 +1,142 @@
+2026-02-04 02:56:52,470 [INFO] root: [Queued] Face ID 0 for recognition
+2026-02-04 02:56:55,633 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 63, in recognize_cropped
+    r.raise_for_status()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+2026-02-04 02:57:02,840 [INFO] core.facerecog: [Verify] Verifying hrichik using ./known_faces/hrichik/hrichik.jpg
+2026-02-04 02:57:04,216 [INFO] core.facerecog: [✔] Recognized and verified: hrichik (0.98)
+2026-02-04 02:57:04,220 [INFO] core.localdb: [DB] Marked hrichik as present at 2026-02-04T02:57:04.219898.
+2026-02-04 02:57:14,706 [INFO] root: [Queued] Face ID 1 for recognition
+2026-02-04 02:57:17,420 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 63, in recognize_cropped
+    r.raise_for_status()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+2026-02-04 02:57:24,182 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: 502 Server Error: Bad Gateway for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 63, in recognize_cropped
+    r.raise_for_status()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+2026-02-04 02:57:27,915 [INFO] root: [Queued] Face ID 2 for recognition
+2026-02-04 02:57:28,247 [INFO] root: [Queued] Face ID 1 for recognition
+2026-02-04 02:57:28,516 [INFO] core.facerecog: [Verify] Verifying ishwani using ./known_faces/ishwani/ishwani.jpeg
+2026-02-04 02:57:32,312 [INFO] core.facerecog: [Verify] ishwani failed verification (0.75)
+2026-02-04 02:57:32,815 [INFO] core.facerecog: [Verify] Verifying hrichik using ./known_faces/hrichik/hrichik.jpg
+2026-02-04 02:57:36,393 [INFO] core.facerecog: [✔] Recognized and verified: hrichik (0.98)
+2026-02-04 02:57:36,414 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:57:38,356 [INFO] core.facerecog: [✔] Recognized and verified: ishwani (0.98)
+2026-02-04 02:57:38,404 [INFO] core.localdb: [DB] Marked ishwani as present at 2026-02-04T02:57:38.404109.
+2026-02-04 02:57:46,436 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:57:56,460 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:58:04,357 [INFO] root: [Queued] Face ID 3 for recognition
+2026-02-04 02:58:06,481 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:58:07,241 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 63, in recognize_cropped
+    r.raise_for_status()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+2026-02-04 02:58:07,413 [INFO] root: [Queued] Face ID 4 for recognition
+2026-02-04 02:58:07,942 [INFO] root: [Queued] Face ID 5 for recognition
+2026-02-04 02:58:16,505 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:58:26,531 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:58:36,550 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:58:46,574 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:58:47,903 [INFO] root: [Queued] Face ID 6 for recognition
+2026-02-04 02:58:48,567 [INFO] root: [Queued] Face ID 7 for recognition
+2026-02-04 02:58:49,162 [INFO] root: [Queued] Face ID 8 for recognition
+2026-02-04 02:58:50,757 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 63, in recognize_cropped
+    r.raise_for_status()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+2026-02-04 02:58:51,170 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: HTTPSConnectionPool(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Max retries exceeded with url: /api/v1/recognition/recognize (Caused by NameResolutionError("HTTPSConnection(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Failed to resolve 'improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev' ([Errno -2] Name or service not known)"))
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 964, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Failed to resolve 'improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Max retries exceeded with url: /api/v1/recognition/recognize (Caused by NameResolutionError("HTTPSConnection(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Failed to resolve 'improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 62, in recognize_cropped
+    r = requests.post(self.recognize_url, json=data, headers=headers, timeout=10)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/adapters.py", line 677, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Max retries exceeded with url: /api/v1/recognition/recognize (Caused by NameResolutionError("HTTPSConnection(host='improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev', port=443): Failed to resolve 'improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev' ([Errno -2] Name or service not known)"))
+2026-02-04 02:58:55,735 [INFO] root: [Queued] Face ID 9 for recognition
+2026-02-04 02:59:05,872 [INFO] core.facerecog: [Verify] Verifying hrichik using ./known_faces/hrichik/hrichik.jpg
+2026-02-04 02:59:09,776 [INFO] core.facerecog: [✔] Recognized and verified: hrichik (0.95)
+2026-02-04 02:59:09,809 [INFO] core.localdb: [DB] hrichik already marked present this session.
+2026-02-04 02:59:19,169 [INFO] root: [Queued] Face ID 10 for recognition
+2026-02-04 02:59:20,228 [INFO] root: [Queued] Face ID 11 for recognition
+2026-02-04 02:59:22,045 [ERROR] core.facerecog: [FaceRecognizer] HTTP error: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize
+Traceback (most recent call last):
+  File "/home/pi/Desktop/overwatch/core/facerecog.py", line 63, in recognize_cropped
+    r.raise_for_status()
+  File "/home/pi/Desktop/overwatch/mp_env/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://improved-cod-pwwxjwg94w4cr5xw-8000.app.github.dev/api/v1/recognition/recognize

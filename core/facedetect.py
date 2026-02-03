@@ -317,8 +317,8 @@ class FaceDetector:
         return None
 
     def draw_tracked_faces(self, frame, tracked_faces):
-        """Draw bounding boxes with face IDs on frame (smooth, non-jittery).
-        If a face has a recognized name, show the name and hide the numeric ID.
+        """Draw bounding boxes with labels on frame (smooth, non-jittery).
+        If a face has a recognized name, show the name; otherwise show "Unknown".
         Also draws a small status indicator: queued / processing / recognized."""
         annotated = frame.copy()
         for face_id, (box, name, queued, processing) in tracked_faces.items():
@@ -344,13 +344,9 @@ class FaceDetector:
                 # unknown: gray
                 cv2.circle(annotated, (status_x, status_y), 6, (200, 200, 200), -1)
 
-            if name:
-                # Draw name if recognized (no numeric ID)
-                cv2.putText(annotated, name, (x, y - 10), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
-            else:
-                # Draw temporary face ID when not yet recognized
-                cv2.putText(annotated, f"ID: {face_id}", (x, y - 10), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 0), 2)
+            # Label: name if present, otherwise 'Unknown'
+            label = name if name else "Unknown"
+            cv2.putText(annotated, label, (x, y - 10), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.9 if name else 0.7, (0, 255, 0) if name else (200, 200, 200), 2)
         
         return annotated
